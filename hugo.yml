@@ -1,4 +1,32 @@
-baseURL: "/"
+baseURL: "https://itdoxy.com/"
 locale: "ru-RU"
 defaultContentLanguage: "ru"
-title: "ITdoxy"
+title: АЙТИДОКСИ
+theme: PaperMod
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+pagination:
+  disableAliases: false
+  pagerSize: 5
+
+languages:
+  ru:
+    label: "Русский"
+
+params:
+  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+
+  dateFormat: "02.01.2006"
+
+  ShowReadingTime: true
+  ShowShareButtons: true
+  defaultTheme: auto
+  disableThemeToggle: false
