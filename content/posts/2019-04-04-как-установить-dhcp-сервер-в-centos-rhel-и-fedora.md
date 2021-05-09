@@ -6,8 +6,7 @@ slug: как-установить-dhcp-сервер-в-centos-rhel-и-fedora
 date: 2019-04-04T00:00:00+03:00
 categories:
   - Администрирование
-tags:
-  - linux
+  - Linux
 draft: false
 ---
 
