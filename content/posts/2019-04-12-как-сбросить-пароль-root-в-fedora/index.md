@@ -7,8 +7,7 @@ cover:
   relative: true
 categories:
   - Администрирование
-tags:
-  - linux
+  - Linux
 draft: false
 ---
 
