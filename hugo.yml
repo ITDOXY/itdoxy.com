@@ -4,6 +4,9 @@ defaultContentLanguage: "ru"
 title: АЙТИДОКСИ
 theme: PaperMod
 
+permalinks:
+  posts: /:slug/
+
 enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
