@@ -6,10 +6,9 @@ cover:
   image: "cover.jpg"
   relative: true
 categories:
-  - Django
-tags:
   - Программирование
   - Веб-разработка
+  - Django
 draft: false
 ---
 
