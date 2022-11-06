@@ -1,0 +1,4 @@
+baseURL: "/"
+locale: "ru-RU"
+defaultContentLanguage: "ru"
+title: "ITdoxy"
