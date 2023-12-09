@@ -22,6 +22,8 @@ languages:
     label: "Русский"
     menu:
       main:
+        - name: Услуги
+          url: https://services.tochkaplace.com
         - name: Категории
           url: /categories/
 
