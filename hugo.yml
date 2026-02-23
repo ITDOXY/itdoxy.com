@@ -51,6 +51,8 @@ params:
   defaultTheme: auto
   disableThemeToggle: false
 
+  author: "АЙТИДОКСИ / ITDOXY"
+
   # opengraph
   title: "АЙТИДОКСИ / ITDOXY"
   description: Ваш проводник в мир ИТ
