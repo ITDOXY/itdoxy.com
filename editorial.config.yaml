@@ -1,0 +1,10 @@
+profile_schema_version: 1
+dossier_schema_version: 1
+content_root: content
+dossier_root: research
+language: ru
+research_policy: docs/research-policy.md
+editorial_style: docs/editorial-style.md
+approval_policy: docs/editorial-workflow.md
+quality_policy: docs/article-quality.md
+testing_profile: docs/editorial-testing.md
