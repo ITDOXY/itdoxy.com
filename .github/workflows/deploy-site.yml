@@ -1,0 +1,46 @@
+name: Публикация сайта
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/checks.yml
+  deploy:
+    needs: build
+    if: vars.PUBLIC_S3_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: s3-public
+    env:
+      APP_ORIGIN: ${{ vars.PUBLIC_APP_ORIGIN }}
+    concurrency:
+      group: application-publish
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-site
+          path: public/
+      - name: Не публиковать устаревший коммит
+        run: sh scripts/ci/assert-main.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Опубликовать публичную сборку
+        run: sh scripts/ci/s3.sh public
+        env:
+          S3_BUCKET: ${{ vars.PUBLIC_S3_BUCKET }}
+          S3_ENDPOINT_URL: ${{ vars.PUBLIC_S3_ENDPOINT_URL || 'https://storage.yandexcloud.net' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ vars.PUBLIC_S3_REGION || 'ru-central1' }}
+          AWS_EC2_METADATA_DISABLED: 'true'
+      - name: Проверить опубликованный сайт
+        run: python3 -B scripts/ci/smoke_public.py public
