@@ -10,7 +10,8 @@ This repository contains the Russian-language ITDOXY blog, built with Hugo and P
 - `static/`: assets copied directly into the generated site, including CSS, images, and favicons.
 - `archetypes/default.md`: template for new content.
 - `themes/PaperMod/`: Git submodule; prefer site-level overrides in `layouts/` for local customizations.
-- `hugo.yml`: site configuration; `.github/workflows/main.yml`: build and deployment workflow.
+- `hugo.yml`: site configuration.
+- `.github/workflows/checks.yml`: pull request and reusable production checks. `.github/workflows/deploy-site.yml`: publication from `main`.
 
 ## Build, Test, and Development Commands
 
