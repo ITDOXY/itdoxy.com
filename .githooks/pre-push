@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+
+remote_url=$2
+
+while read -r local_ref local_oid remote_ref remote_oid; do
+  # Git передаёт нулевой OID при удалении ref.
+  case "$local_oid" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+
+  if ! command -v gitleaks >/dev/null 2>&1; then
+    printf '%s\n' 'Gitleaks не найден. Установите его и повторите push.' >&2
+    exit 1
+  fi
+
+  if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    printf '%s\n' 'Для проверки исходящих коммитов сначала загрузите полную историю (git fetch --unshallow).' >&2
+    exit 1
+  fi
+
+  local_commit=$(git rev-parse --verify "${local_oid}^{commit}")
+  set -- "$local_commit"
+
+  case "$remote_oid" in
+    *[!0]*)
+      # Если прежней вершины нет локально, сканируем всю достижимую историю.
+      if remote_commit=$(git rev-parse --verify --quiet "${remote_oid}^{commit}"); then
+        set -- "$@" "^$remote_commit"
+      fi
+      ;;
+    *)
+      # Новая ветка или тег. Исключаем только известную историю веток на сервере.
+      remote_heads=$(git ls-remote --heads -- "$remote_url")
+      while read -r advertised_oid advertised_ref; do
+        [ -n "$advertised_ref" ] || continue
+        if remote_commit=$(git rev-parse --verify --quiet "${advertised_oid}^{commit}"); then
+          set -- "$@" "^$remote_commit"
+        fi
+      done <<EOF
+$remote_heads
+EOF
+      ;;
+  esac
+
+  gitleaks git --redact=100 --no-banner --verbose --log-opts="--diff-merges=first-parent $*" . </dev/null
+done
